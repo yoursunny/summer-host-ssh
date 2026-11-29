@@ -1,4 +1,5 @@
-import fs from "graceful-fs";
+import fs from "node:fs";
+
 import ssh2 from "ssh2";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";

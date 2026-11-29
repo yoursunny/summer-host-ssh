@@ -19,8 +19,7 @@ export class Client {
   stop = () => {
     this.stream?.destroy();
     this.conn.end();
-  }
-
+  };
   /**
    * Handle SSH authentication.
    * @param {import("ssh2").AuthContext} ctx
@@ -31,22 +30,23 @@ export class Client {
       return;
     }
 
-    ctx.prompt([
-      { prompt: "IPv9 address: ", echo: true },
-      { prompt: "Password: ", echo: false },
-    ],
-    ([name, password]) => {
-      name = name || ctx.username;
-      if (!/^\d{9}$/.test(name) || password.length !== 8) {
-        ctx.reject();
-        return;
-      }
+    ctx.prompt(
+      [
+        { prompt: "IPv9 address: ", echo: true },
+        { prompt: "Password: ", echo: false },
+      ],
+      ([name, password]) => {
+        name ||= ctx.username;
+        if (!/^\d{9}$/.test(name) || password.length !== 8) {
+          ctx.reject();
+          return;
+        }
 
-      this.host = lookup(name);
-      ctx.accept();
-    });
-  }
-
+        this.host = lookup(name);
+        ctx.accept();
+      },
+    );
+  };
   /**
    * Handle SSH session.
    * @param {() => import("ssh2").Session} accept
@@ -61,14 +61,13 @@ export class Client {
       this.stream.write(WELCOME(this.host.name));
       this.writePrompt();
     });
-  }
-
+  };
   /**
    * Handle command line.
    * @param {Buffer} data
    */
   handleData = (data) => {
-    const line = stripAnsi(data.toString("utf-8")).trim();
+    const line = stripAnsi(data.toString("utf8")).trim();
     if (line.length > 0) {
       const argv = line.split(/\s+/);
       const output = this.host.handleCommand(this, argv);
@@ -76,7 +75,6 @@ export class Client {
     }
     this.writePrompt();
   };
-
   /** Write command prompt. */
   writePrompt = () => {
     while (this.host.inbox.length > 0) {

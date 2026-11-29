@@ -24,13 +24,16 @@ export class Host {
   handleCommand(client, argv) {
     this.debug("command %s", argv);
     switch (argv.shift()) {
-      case "help":
+      case "help": {
         return HELP;
-      case "echo":
+      }
+      case "echo": {
         return `${argv.join(" ")}\n`;
+      }
       case "yabs":
-      case "yabs.sh":
+      case "yabs.sh": {
         return YABS();
+      }
       case "who": {
         const list = Array.from(hosts.keys());
         list.sort((a, b) => a.localeCompare(b));
@@ -48,11 +51,13 @@ export class Host {
         }
         return `Message sent to ${dest}.\n`;
       }
-      case "exit":
+      case "exit": {
         client.stop();
         return "\n";
-      default:
+      }
+      default: {
         return "Bad command or filename\n";
+      }
     }
   }
 }

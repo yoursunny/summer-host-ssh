@@ -1,6 +1,4 @@
-import dateFns from "date-fns-tz";
-
-const { utcToZonedTime, format } = dateFns;
+import { format, utcToZonedTime } from "date-fns-tz";
 
 export function WELCOME(name) {
   return `
