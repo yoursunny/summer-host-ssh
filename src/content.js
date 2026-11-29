@@ -1,5 +1,3 @@
-import { format, utcToZonedTime } from "date-fns-tz";
-
 export function WELCOME(name) {
   return `
 Connected to IPv9 server ${name}.
@@ -30,15 +28,31 @@ function rnd(base, range) {
 }
 
 export function YABS() {
-  const date = utcToZonedTime(Date.now(), "Antarctica/McMurdo");
+  const zdt = Temporal.Now.zonedDateTimeISO("Antarctica/McMurdo"); // eslint-disable-line no-undef
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Antarctica/McMurdo",
+    weekday: "short",
+    month: "short",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+    year: "numeric",
+  })
+    .formatToParts(zdt.epochMilliseconds)
+    .reduce((acc, part) => {
+      acc[part.type] = part.value;
+      return acc;
+    }, {});
   return `
 # ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## #
 #              Yet-Another-Bench-Script              #
-#                     v${format(date, "yyyy-MM-dd")}                    #
+#                     v${parts.weekday}-${parts.month}-${parts.day}                    #
 # https://github.com/masonr/yet-another-bench-script #
 # ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## ## #
 
-${format(date, "eee MMM dd HH:mm:ss % yyyy").replace("%", "NZT")}
+${parts.weekday} ${parts.month} ${parts.day} ${parts.hour}:${parts.minute}:${parts.second} NZT ${parts.year}
 
 Basic System Information:
 ---------------------------------

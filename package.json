@@ -8,8 +8,6 @@
     "postinstall": "bash postinstall.sh"
   },
   "dependencies": {
-    "date-fns": "^4.4.0",
-    "date-fns-tz": "^3.2.0",
     "debug": "^4.4.3",
     "execa": "^10.2.1",
     "ssh2": "^1.17.0",
@@ -19,5 +17,9 @@
   "devDependencies": {
     "@yoursunny/xo-config": "0.1002.1",
     "nodemon": "^3.1.14"
-  }
+  },
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "engineStrict": true
 }
